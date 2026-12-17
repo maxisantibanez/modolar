@@ -1,314 +1,168 @@
-import React, { useState } from 'react';
-import { RefreshCw, Database, ShoppingBag, Radio, Server, CheckCircle2 } from 'lucide-react';
+// Three courses of machined blocks, projected on the same isometric axes.
+const tiles = Array.from({ length: 9 }, (_, i) => [i % 3, Math.floor(i / 3)]).sort(
+  ([a, b], [c, d]) => a + b - c - d
+);
 
-interface SystemNode {
-  id: string;
-  name: string;
-  category: string;
-  y: number;
-  info: string;
+function Course({ y, glass = false, top = false }: { y: number; glass?: boolean; top?: boolean }) {
+  return (
+    <g transform={`translate(340 ${y})`}>
+      <g className={top ? 'lid' : glass ? 'core' : 'base'}>
+        {tiles.map(([i, j]) => {
+          const center = i === 1 && j === 1;
+          const edge = i === 2 || j === 2;
+          return (
+            <g key={`${i}-${j}`} transform={`translate(${(i - j) * 80} ${(i + j - 2) * 42})`}>
+              <use href={glass ? '#glass' : '#metal'} />
+              {top && center && (
+                <image
+                  href="/modolar.svg"
+                  width="56"
+                  height="51"
+                  x="-28"
+                  y="-25"
+                  transform="matrix(1 .525 -1 .525 0 0)"
+                />
+              )}
+              {top && i + j === 2 && !center && <use href="#studs" />}
+              {edge && !glass && <use href="#vents" transform={i === 2 ? 'scale(-1 1)' : ''} />}
+              {i === 2 && j === 1 && !glass && (
+                <path d="m14 62 14-7.35" stroke="#008f80" strokeWidth="3" strokeLinecap="round" />
+              )}
+            </g>
+          );
+        })}
+      </g>
+    </g>
+  );
 }
 
-const systems: SystemNode[] = [
-  { id: 'meli', name: 'Mercado Libre', category: 'Marketplace', y: 65, info: 'Sincronización de pedidos, catálogo y stock disponible sin duplicación.' },
-  { id: 'odoo', name: 'Odoo ERP', category: 'Gestión empresarial', y: 145, info: 'Recepción de ventas, órdenes de compra, inventario y movimientos contables.' },
-  { id: 'ecommerce', name: 'E-commerce', category: 'Venta online', y: 225, info: 'Flujo directo de pedidos hacia la cola de preparación en bodega.' },
-  { id: 'apis', name: 'APIs y Datos', category: 'Servicios externos', y: 305, info: 'Conexión bidireccional mediante webhooks, bases de datos y servicios cloud.' },
-  { id: 'interno', name: 'Sistema Existente', category: 'Herramientas locales', y: 385, info: 'Herramientas internas, planillas y software que tu empresa ya utiliza.' }
-];
-
-export const EcosystemDiagram: React.FC = () => {
-  const [activeNode, setActiveNode] = useState<string>('odoo');
-
-  const selectedSystem = systems.find((s) => s.id === activeNode) || systems[1];
-
+export function EcosystemDiagram() {
   return (
-    <section className="ecosystem-section section-padding" aria-label="Arquitectura del ecosistema MODOLAR">
-      <div className="container">
-        <div className="ecosystem-header">
-          <h2 className="h2-section" style={{ marginBottom: '1rem' }}>
-            Hacemos que tus sistemas<br />
-            trabajen mejor juntos.
-          </h2>
-          <p className="lead-text" style={{ margin: '0 auto' }}>
-            Conectamos las herramientas que tu empresa ya utiliza para reducir trabajo manual y mantener la información sincronizada.
-          </p>
-        </div>
-
-        <div className="diagram-card">
-          <div className="diagram-svg-container">
-            <svg
-              viewBox="0 0 940 450"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-              style={{ width: '100%', height: 'auto', display: 'block' }}
-              aria-label="Diagrama de flujo de datos entre canales, MODOLAR y la operación física"
-            >
-              <defs>
-                {/* Subtle gradient for connections */}
-                <linearGradient id="lineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                  <stop offset="0%" stopColor="#4D6175" stopOpacity="0.25" />
-                  <stop offset="50%" stopColor="#18A999" stopOpacity="0.6" />
-                  <stop offset="100%" stopColor="#132238" stopOpacity="0.3" />
-                </linearGradient>
-
-                <filter id="shadowFilter" x="-10%" y="-10%" width="120%" height="120%">
-                  <feDropShadow dx="0" dy="4" stdDeviation="6" floodColor="#132238" floodOpacity="0.06" />
-                </filter>
-              </defs>
-
-              {/* Connection Paths from Left Nodes to MODOLAR Core (x: 470, y: 225) */}
-              {systems.map((sys) => {
-                const isActive = activeNode === sys.id;
-                const pathD = `M 235 ${sys.y} C 340 ${sys.y}, 370 225, 430 225`;
-                return (
-                  <g key={`path-${sys.id}`}>
-                    <path
-                      d={pathD}
-                      stroke={isActive ? '#18A999' : 'url(#lineGrad)'}
-                      strokeWidth={isActive ? 2.5 : 1.5}
-                      strokeDasharray={isActive ? 'none' : '4 4'}
-                      opacity={isActive ? 1 : 0.65}
-                      style={{ transition: 'all 0.3s ease' }}
-                    />
-                    {/* Subtle data flow indicator */}
-                    <circle r={isActive ? 4 : 3} fill="#18A999">
-                      <animateMotion
-                        path={pathD}
-                        dur={isActive ? '2.4s' : '4s'}
-                        repeatCount="indefinite"
-                      />
-                    </circle>
-                  </g>
-                );
-              })}
-
-              {/* Connection Path from MODOLAR Core (x: 510, y: 225) to OPERACIÓN (x: 740, y: 225) */}
-              <path
-                d="M 510 225 L 730 225"
-                stroke="#18A999"
-                strokeWidth="2"
-              />
-              <circle r="4" fill="#18A999">
-                <animateMotion
-                  path="M 510 225 L 730 225"
-                  dur="2s"
-                  repeatCount="indefinite"
-                />
-              </circle>
-
-              {/* Left System Nodes */}
-              {systems.map((sys) => {
-                const isSelected = activeNode === sys.id;
-                return (
-                  <g
-                    key={sys.id}
-                    onClick={() => setActiveNode(sys.id)}
-                    style={{ cursor: 'pointer', outline: 'none' }}
-                    className="diagram-node-btn"
-                    role="button"
-                    tabIndex={0}
-                    aria-label={`Seleccionar sistema ${sys.name}`}
-                    onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') setActiveNode(sys.id); }}
-                  >
-                    <rect
-                      x="20"
-                      y={sys.y - 25}
-                      width="215"
-                      height="50"
-                      rx="8"
-                      fill={isSelected ? '#132238' : '#FFFFFF'}
-                      stroke={isSelected ? '#18A999' : '#DDE5ED'}
-                      strokeWidth={isSelected ? '2' : '1'}
-                      filter="url(#shadowFilter)"
-                      style={{ transition: 'all 0.25s ease' }}
-                    />
-                    <circle
-                      cx="38"
-                      cy={sys.y}
-                      r="4"
-                      fill={isSelected ? '#18A999' : '#4D6175'}
-                    />
-                    <text
-                      x="52"
-                      y={sys.y - 2}
-                      fill={isSelected ? '#FFFFFF' : '#132238'}
-                      fontSize="12.5"
-                      fontWeight="700"
-                      fontFamily="Manrope, sans-serif"
-                    >
-                      {sys.name}
-                    </text>
-                    <text
-                      x="52"
-                      y={sys.y + 13}
-                      fill={isSelected ? '#7EEBE0' : '#718096'}
-                      fontSize="9.5"
-                      fontWeight="600"
-                      fontFamily="Manrope, sans-serif"
-                    >
-                      {sys.category}
-                    </text>
-                  </g>
-                );
-              })}
-
-              {/* Central MODOLAR Core Node */}
-              <g filter="url(#shadowFilter)">
-                <rect
-                  x="430"
-                  y="170"
-                  width="110"
-                  height="110"
-                  rx="16"
-                  fill="#132238"
-                  stroke="#18A999"
-                  strokeWidth="2"
-                />
-                {/* Official Vector Isotipo M inside Core */}
-                <g transform="translate(453, 192) scale(0.16)">
-                  <path
-                    fill="#FFFFFF"
-                    fillRule="evenodd"
-                    d="M 309,199 L 257,234 L 257,341 L 309,341 Z M 95,199 L 95,341 L 146,341 L 146,234 Z M 2,2 L 2,341 L 53,341 L 54,104 L 203,208 L 349,103 L 350,341 L 402,341 L 402,3 L 201,144 Z"
-                  />
-                </g>
-                <text
-                  x="485"
-                  y="262"
-                  fill="#FFFFFF"
-                  fontSize="11"
-                  fontWeight="800"
-                  letterSpacing="0.1em"
-                  textAnchor="middle"
-                  fontFamily="Manrope, sans-serif"
-                >
-                  MODOLAR
-                </text>
-              </g>
-
-              {/* Right OPERACIÓN Node */}
-              <g filter="url(#shadowFilter)">
-                <rect
-                  x="730"
-                  y="170"
-                  width="190"
-                  height="110"
-                  rx="12"
-                  fill="#FFFFFF"
-                  stroke="#132238"
-                  strokeWidth="1.5"
-                />
-                <circle cx="755" cy="198" r="5" fill="#18A999" />
-                <text
-                  x="770"
-                  y="202"
-                  fill="#132238"
-                  fontSize="13.5"
-                  fontWeight="800"
-                  fontFamily="Manrope, sans-serif"
-                >
-                  PROCESO INTERNO
-                </text>
-                <text
-                  x="755"
-                  y="226"
-                  fill="#4D6175"
-                  fontSize="11"
-                  fontWeight="500"
-                  fontFamily="Manrope, sans-serif"
-                >
-                  • Bodega y preparación
-                </text>
-                <text
-                  x="755"
-                  y="244"
-                  fill="#4D6175"
-                  fontSize="11"
-                  fontWeight="500"
-                  fontFamily="Manrope, sans-serif"
-                >
-                  • Despacho y estados
-                </text>
-                <text
-                  x="755"
-                  y="262"
-                  fill="#4D6175"
-                  fontSize="11"
-                  fontWeight="500"
-                  fontFamily="Manrope, sans-serif"
-                >
-                  • Sin digitación manual
-                </text>
-              </g>
-            </svg>
-          </div>
-
-          {/* Interactive Inspection Details */}
-          <div
-            style={{
-              marginTop: '2rem',
-              padding: '1.25rem 1.75rem',
-              backgroundColor: 'var(--color-gray-surface)',
-              borderRadius: 'var(--radius-md)',
-              border: '1px solid var(--color-gray-light)',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              flexWrap: 'wrap',
-              gap: '1rem'
-            }}
-          >
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-              <CheckCircle2 size={18} color="var(--color-teal)" />
-              <div>
-                <span style={{ fontSize: '0.8125rem', fontWeight: 700, color: 'var(--color-navy)', marginRight: '0.5rem' }}>
-                  Flujo activo: {selectedSystem.name}
-                </span>
-                <span style={{ fontSize: '0.8125rem', color: 'var(--color-steel)' }}>
-                  {selectedSystem.info}
-                </span>
-              </div>
-            </div>
-
-            <span style={{ fontSize: '0.75rem', color: 'var(--color-steel-light)', fontWeight: 600 }}>
-              Selecciona cualquier sistema para ver el flujo
-            </span>
-          </div>
-        </div>
-
-        {/* Real Tools Strip (Strictly without Shopify or SAP per user instructions) */}
-        <div className="ecosystem-tools-wrap">
-          <div className="ecosystem-tools-title">
-            Trabajamos con el ecosistema que tu operación ya utiliza
-          </div>
-          <div className="ecosystem-tools-badges">
-            <div className="tool-badge">
-              <Database size={16} color="var(--color-teal)" />
-              <span>Odoo (ERP & Almacén)</span>
-            </div>
-            <div className="tool-badge">
-              <ShoppingBag size={16} color="var(--color-teal)" />
-              <span>Mercado Libre</span>
-            </div>
-            <div className="tool-badge">
-              <Radio size={16} color="var(--color-teal)" />
-              <span>Marketplaces multicanal</span>
-            </div>
-            <div className="tool-badge">
-              <Server size={16} color="var(--color-teal)" />
-              <span>APIs REST & Webhooks</span>
-            </div>
-            <div className="tool-badge">
-              <RefreshCw size={16} color="var(--color-teal)" />
-              <span>Plataformas y bases internas</span>
-            </div>
-          </div>
-          <p style={{ fontSize: '0.75rem', color: 'var(--color-steel-light)', marginTop: '1rem' }}>
-            Adaptamos e integramos las herramientas existentes sin dependencias obligatorias de licencias propietarias.
-          </p>
-        </div>
-      </div>
-    </section>
+    <svg className="assembly" viewBox="0 0 680 600" aria-hidden="true" fill="none">
+      <defs>
+        <linearGradient id="top" x2=".85" y2="1">
+          <stop stopColor="#fff" />
+          <stop offset=".52" stopColor="#f9fcfd" />
+          <stop offset="1" stopColor="#e0e8eb" />
+        </linearGradient>
+        <linearGradient id="left">
+          <stop stopColor="#c5d2d6" />
+          <stop offset=".06" stopColor="#e1e9ec" />
+          <stop offset=".6" stopColor="#f2f6f7" />
+          <stop offset=".95" stopColor="#dce6e8" />
+          <stop offset="1" stopColor="#fbffff" />
+        </linearGradient>
+        <linearGradient id="right" x2="1" y2=".25">
+          <stop stopColor="#95aab2" />
+          <stop offset=".1" stopColor="#b1c3c8" />
+          <stop offset=".76" stopColor="#ccd8dc" />
+          <stop offset="1" stopColor="#9aacb4" />
+        </linearGradient>
+        <linearGradient id="jade" x2=".8" y2="1">
+          <stop stopColor="#007968" />
+          <stop offset=".46" stopColor="#00af97" />
+          <stop offset=".82" stopColor="#66efce" />
+          <stop offset="1" stopColor="#a4ffe6" />
+        </linearGradient>
+        <linearGradient id="aqua" x2=".2" y2="1">
+          <stop stopColor="#009984" />
+          <stop offset=".48" stopColor="#3cddba" />
+          <stop offset=".8" stopColor="#0dbca5" />
+          <stop offset="1" stopColor="#008373" />
+        </linearGradient>
+        <linearGradient id="petrol" x2="1" y2=".35">
+          <stop stopColor="#006a62" />
+          <stop offset=".1" stopColor="#008776" />
+          <stop offset=".48" stopColor="#009e89" />
+          <stop offset=".96" stopColor="#00594f" />
+          <stop offset="1" stopColor="#08aa92" />
+        </linearGradient>
+        <linearGradient id="shade" x2="0" y2="1">
+          <stop stopColor="#002932" stopOpacity="0" />
+          <stop offset=".8" stopColor="#002932" stopOpacity=".04" />
+          <stop offset="1" stopColor="#003538" stopOpacity=".27" />
+        </linearGradient>
+        <filter id="soft" x="-50%" y="-60%" width="200%" height="230%">
+          <feGaussianBlur stdDeviation="19" />
+        </filter>
+        <path
+          id="face"
+          d="M-73 -3 -6 -38Q0 -41 6 -38L73 -3Q79 0 73 3L6 38Q0 41 -6 38L-73 3Q-79 0 -73 -3Z"
+        />
+        <path
+          id="side"
+          d="M-76 0Q-76 1 -73 3L-6 38Q-3 39.5 0 39.5V98Q-3 98 -6 96.5L-73 61.5Q-76 60 -76 56Z"
+        />
+        <g id="metal">
+          <use href="#side" fill="url(#left)" />
+          <use href="#side" transform="scale(-1 1)" fill="url(#right)" />
+          <use href="#side" fill="url(#shade)" />
+          <use href="#side" transform="scale(-1 1)" fill="url(#shade)" />
+          <path d="M-76 54 -5 91Q0 94 5 91L76 54" stroke="#536a76" opacity=".32" />
+          <path d="M-76 55 -5 92Q0 95 5 92L76 55" stroke="white" opacity=".86" />
+          <use href="#face" stroke="#b7c7ce" fill="url(#top)" strokeWidth="1" />
+          <use href="#face" stroke="white" strokeWidth="1.5" transform="scale(.98 .97)" />
+          <path d="M0 40V95" stroke="white" opacity=".9" />
+        </g>
+        <g id="glass">
+          <use href="#face" fill="#006c63" transform="translate(0 58)" />
+          <use href="#side" fill="url(#aqua)" fillOpacity=".91" />
+          <use href="#side" transform="scale(-1 1)" fill="url(#petrol)" fillOpacity=".96" />
+          <path d="M-72 6v50l70 36 74-38V7M-76 58l72 38h8l72-38" stroke="#9bffe9" opacity=".62" />
+          <path d="M-66 9v47l17 9V18M-45 20v46l4 2V22M56 14v48l7-4V10" fill="#c2ffeb" opacity=".23" />
+          <use href="#face" fill="url(#jade)" stroke="#006a67" />
+          <use href="#face" transform="scale(.91)" stroke="#dbfff6" opacity=".8" />
+          <path d="M-75 1 -5 38Q0 41 5 38L75 1M0 40V96" stroke="#b8fff0" strokeWidth="1.7" />
+        </g>
+        <g
+          id="vents"
+          stroke="#809398"
+          strokeWidth="1.6"
+          opacity=".75"
+          transform="matrix(1 .525 0 1 -66 17)"
+        >
+          {[0, 4, 8, 12, 16].map((x) => (
+            <path key={x} d={`M${x} 0v9`} />
+          ))}
+        </g>
+        <g id="studs" fill="#bacbd0">
+          {[-50, 50].map((x) => (
+            <ellipse key={x} cx={x} rx="2.8" ry="1.6" />
+          ))}
+        </g>
+        <g id="node">
+          <circle r="9" stroke="#008170" strokeOpacity=".26" />
+          <circle r="4.2" fill="#008170" />
+        </g>
+      </defs>
+      <g stroke="#85aaa9" strokeWidth="1" opacity=".55" strokeDasharray="4 5">
+        <path d="m24 193 316-166 320 168M24 411l316 166 320-168M103 76v390m474-390v390M340 8v108m0 411v61" />
+        <path d="m62 358 278-146 278 146-278 146ZM103 141 40 108m537 33 63-33M103 448l-63 33m537-33 63 33" />
+      </g>
+      <g stroke="#087e73" strokeWidth="1.25" opacity=".68">
+        <path d="M14 278h57l102-54m306-12 67-35h67l45-24M63 409l95-50h45m300-15 101 53h54M380 331v184l-103 54h-68" />
+      </g>
+      {[
+        [14, 278],
+        [63, 409],
+        [658, 153],
+        [658, 397],
+        [209, 569],
+      ].map(([x, y]) => (
+        <use key={y} href="#node" x={x} y={y} />
+      ))}
+      <use
+        href="#face"
+        transform="translate(354 448) scale(2.96 3)"
+        fill="#123e47"
+        opacity=".24"
+        filter="url(#soft)"
+      />
+      <Course y={396} />
+      <path d="m132 380 207 111 210-111-207-101Z" fill="#005d58" filter="url(#soft)" opacity=".5" />
+      <Course y={269} glass />
+      <path d="m135 254 204 110 210-110-207-101Z" fill="#003a40" filter="url(#soft)" opacity=".43" />
+      <Course y={142} top />
+    </svg>
   );
-};
+}

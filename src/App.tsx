@@ -1,38 +1,31 @@
-import React from 'react';
-import { Navbar } from './components/Navbar';
-import { Hero } from './components/Hero';
-import { EditorialStatement } from './components/EditorialStatement';
-import { OperationalFocus } from './components/OperationalFocus';
-import { InterventionModes } from './components/InterventionModes';
-import { EcosystemDiagram } from './components/EcosystemDiagram';
-import { Capabilities } from './components/Capabilities';
-import { NavyPhilosophy } from './components/NavyPhilosophy';
-import { Methodology } from './components/Methodology';
-import { CaseStudies } from './components/CaseStudies';
 import { AboutSection } from './components/AboutSection';
+import { Capabilities } from './components/Capabilities';
+import { CaseStudies } from './components/CaseStudies';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
+import { Hero } from './components/Hero';
+import { Methodology } from './components/Methodology';
+import { Navbar } from './components/Navbar';
+import { SteelProcess } from './components/SteelProcess';
 
-export const App: React.FC = () => {
+const steel = document.body.dataset.page === 'armaduras';
+
+export default function App() {
   return (
-    <div className="modolar-app">
-      <Navbar />
-      <main id="main-content">
-        <Hero />
-        <EditorialStatement />
-        <OperationalFocus />
-        <InterventionModes />
-        <EcosystemDiagram />
-        <Capabilities />
-        <NavyPhilosophy />
-        <Methodology />
-        <CaseStudies />
+    <>
+      <a className="skip" href="#contenido">
+        Ir al contenido
+      </a>
+      <Navbar steel={steel} />
+      <main id="contenido">
+        <Hero steel={steel} />
+        {steel ? <SteelProcess /> : <Capabilities />}
+        <CaseStudies steel={steel} />
+        <Methodology steel={steel} />
         <AboutSection />
-        <ContactSection />
+        <ContactSection steel={steel} />
       </main>
       <Footer />
-    </div>
+    </>
   );
-};
-
-export default App;
+}

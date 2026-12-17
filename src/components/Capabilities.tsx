@@ -1,64 +1,59 @@
-import React from 'react';
+import { useState } from 'react';
+import { ArrowRight, Blocks, ChevronDown, PanelsTopLeft, Workflow, Cable } from 'lucide-react';
 
-interface CapabilityItem {
-  number: string;
-  name: string;
-  summary: string;
-}
-
-const capabilities: CapabilityItem[] = [
+const services = [
   {
-    number: '01',
-    name: 'Integraciones y APIs',
-    summary: 'Conectamos sistemas existentes para evitar duplicación y movimiento manual de información: ERP ↔ marketplaces, Odoo ↔ sistemas internos, Mercado Libre ↔ catálogo, e-commerce y bases de datos.'
+    icon: PanelsTopLeft,
+    title: 'Software a medida',
+    text: '¿Una planilla se convirtió en el sistema central de tu empresa? Diseñamos una aplicación con las reglas de tu negocio, permisos por rol e historial de cambios.',
   },
   {
-    number: '02',
-    name: 'Automatización de procesos',
-    summary: 'Reducimos tareas repetitivas y procesos manuales: digitación duplicada, consolidación de datos, actualización de estados de pedidos, generación de documentos y sincronizaciones automáticas.'
+    icon: Blocks,
+    title: 'Gestión de operaciones',
+    text: '¿Necesitas llamar a planta para saber si un pedido está listo? Reunimos órdenes, avances y entregas parciales en una misma vista para producción y despacho.',
   },
   {
-    number: '03',
-    name: 'Adaptación de ERP',
-    summary: 'Extendemos herramientas existentes cuando el ERP resuelve gran parte de la operación pero necesita adaptarse a flujos y reglas específicas de tu negocio (Odoo, ERP internos y sistemas actuales).'
+    icon: Cable,
+    title: 'Integración de sistemas',
+    text: '¿Tu equipo digita el mismo pedido en dos plataformas? Conectamos las herramientas que ya usas para compartir los datos sin reemplazar tu ERP.',
   },
   {
-    number: '04',
-    name: 'Software interno a medida',
-    summary: 'Desarrollamos herramientas pequeñas y medianas orientadas a procesos concretos: paneles internos, administración de compatibilidades, gestión de catálogo, dashboards operacionales y sistemas auxiliares.'
+    icon: Workflow,
+    title: 'Automatización',
+    text: '¿Preparas etiquetas, listados o informes a mano? Generamos documentos a partir de datos ya revisados y conservamos las aprobaciones que necesita tu equipo.',
   },
-  {
-    number: '05',
-    name: 'Consultoría tecnológica',
-    summary: 'Analizamos procesos y ayudamos a decidir qué conviene mantener, integrar, automatizar, adaptar o construir. Primero entendemos el problema. Después elegimos la tecnología.'
-  }
 ];
 
-export const Capabilities: React.FC = () => {
+export function Capabilities() {
+  const [active, setActive] = useState<number | null>(null);
   return (
-    <section className="capabilities-section section-padding" aria-label="Capacidades de MODOLAR">
-      <div className="container">
-        <div style={{ maxWidth: '720px' }}>
-          <h2 className="h2-section">Qué puede resolver MODOLAR</h2>
-          <p className="lead-text" style={{ marginTop: '0.75rem' }}>
-            Cinco áreas de intervención técnica para resolver fricciones operativas concretas sin sobrediseñar soluciones.
-          </p>
-        </div>
-
-        <div className="capabilities-grid">
-          {capabilities.map((cap) => (
-            <div key={cap.number} className="capability-row">
-              <span className="capability-num">{cap.number}</span>
-              <div>
-                <h3 className="capability-name">{cap.name}</h3>
-                <p style={{ fontSize: '0.875rem', color: 'var(--color-steel)', marginTop: '0.35rem', lineHeight: 1.65 }}>
-                  {cap.summary}
-                </p>
-              </div>
-            </div>
+    <section className="services" id="que-resolvemos" aria-label="Soluciones">
+      <div className="wrap" id="soluciones">
+        <div className="service-list">
+          {services.map(({ icon: Icon, title }, i) => (
+            <button
+              key={title}
+              aria-expanded={active === i}
+              aria-controls="detalle"
+              onClick={() => setActive(active === i ? null : i)}
+            >
+              <Icon aria-hidden="true" />
+              {title}
+              <ChevronDown size={16} />
+            </button>
           ))}
+        </div>
+        <div id="detalle" aria-live="polite">
+          {active !== null && (
+            <div className="service-info">
+              <p>{services[active].text}</p>
+              <a className="text-link" href="#contacto">
+                Consultar por esta solución <ArrowRight />
+              </a>
+            </div>
+          )}
         </div>
       </div>
     </section>
   );
-};
+}

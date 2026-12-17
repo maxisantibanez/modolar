@@ -1,66 +1,37 @@
-import React from 'react';
-
-interface Step {
-  num: string;
-  title: string;
-  desc: string;
-}
-
-const steps: Step[] = [
-  {
-    num: '01',
-    title: 'Entender',
-    desc: 'Conocemos el proceso, las herramientas existentes y las personas involucradas en la operación diaria.'
-  },
-  {
-    num: '02',
-    title: 'Diagnosticar',
-    desc: 'Identificamos duplicaciones, tareas manuales y puntos de fricción donde la información se traba.'
-  },
-  {
-    num: '03',
-    title: 'Diseñar',
-    desc: 'Definimos qué conviene integrar, adaptar, automatizar o construir con un alcance pragmático.'
-  },
-  {
-    num: '04',
-    title: 'Implementar',
-    desc: 'Desarrollamos la solución con un alcance claro, validando su funcionamiento paso a paso.'
-  },
-  {
-    num: '05',
-    title: 'Optimizar',
-    desc: 'Ajustamos la herramienta según su uso real en terreno y las necesidades del equipo.'
-  }
+const phases = [
+  ['Entender', 'Recorremos un pedido real junto a quienes lo reciben, lo procesan y lo entregan.'],
+  [
+    'Definir',
+    'Acordamos el primer flujo a resolver, sus límites, el presupuesto y cómo comprobar que funciona.',
+  ],
+  [
+    'Implementar',
+    'Construimos un piloto, lo probamos con tu equipo y hacemos la puesta en marcha por etapas.',
+  ],
+  ['Acompañar', 'Entregamos documentación y definimos contigo el soporte y las mejoras que necesites.'],
 ];
 
-export const Methodology: React.FC = () => {
+export function Methodology({ steel }: { steel: boolean }) {
   return (
-    <section className="methodology-section section-padding" id="metodologia" aria-label="Metodología de trabajo">
-      <div className="container">
-        <div style={{ maxWidth: '680px' }}>
-          <h2 className="h2-section">Cómo trabajamos</h2>
-          <p className="lead-text" style={{ marginTop: '0.75rem' }}>
-            Un proceso directo y estructurado para intervenir en tus procesos sin alterar la continuidad de tu equipo.
+    <section id="metodologia" className="method section">
+      <div className="wrap">
+        <h2>Cómo trabajamos</h2>
+        {steel && (
+          <p className="lead">
+            Podemos empezar por una sola obra y validar el recorrido de un pedido antes de extender el
+            sistema al resto de la planta.
           </p>
-        </div>
-
-        <div className="methodology-steps">
-          <div className="methodology-track" aria-hidden="true" />
-
-          {steps.map((s) => (
-            <div key={s.num} className="methodology-step">
-              <div className="methodology-dot" aria-label={`Paso ${s.num}`}>
-                {s.num}
-              </div>
-              <div>
-                <h3 className="methodology-step-title">{s.title}</h3>
-                <p className="methodology-step-desc">{s.desc}</p>
-              </div>
-            </div>
+        )}
+        <ol>
+          {phases.map(([title, text], i) => (
+            <li key={title}>
+              <span>0{i + 1}</span>
+              <h3>{title}</h3>
+              <p>{text}</p>
+            </li>
           ))}
-        </div>
+        </ol>
       </div>
     </section>
   );
-};
+}

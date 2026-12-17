@@ -1,65 +1,47 @@
-import React from 'react';
-import { ArrowRight, ArrowDown } from 'lucide-react';
+import { ArrowDown, ArrowUpRight } from 'lucide-react';
+import { EcosystemDiagram } from './EcosystemDiagram';
 
-export const Hero: React.FC = () => {
+export function Hero({ steel }: { steel: boolean }) {
   return (
-    <section className="hero-section" aria-label="Introducción a MODOLAR">
-      {/* Human-scale Operational Logistics Photography */}
-      <img
-        src="/assets/hero_operation_human.jpg"
-        alt="Operador en centro de distribución y almacenamiento utilizando scanner de inventario en terreno"
-        className="hero-bg-media"
-        loading="eager"
-        fetchPriority="high"
-      />
-
-      {/* Controlled Navy Gradient Overlay */}
-      <div className="hero-overlay" aria-hidden="true" />
-      
-      {/* Soft gradient bottom fade into pure white */}
-      <div className="hero-bottom-fade" aria-hidden="true" />
-
-      <div className="container hero-content">
-        {/* Sobrio Tech Consulting Label */}
-        <div className="hero-badge">
-          <span className="hero-badge-dot" />
-          <span className="hero-badge-text">INTEGRACIONES · AUTOMATIZACIÓN · SOFTWARE INTERNO</span>
+    <section className="hero">
+      <div className="wrap intro">
+        <div className="pitch">
+          <h1>
+            {steel ? (
+              <>
+                Software para
+                <br /> plantas de{' '}
+                <em>
+                  corte
+                  <br /> y doblado.
+                </em>
+              </>
+            ) : (
+              <>
+                Software a medida
+                <br /> para empresas que
+                <br /> <em>trabajan distinto.</em>
+              </>
+            )}
+          </h1>
+          <p>
+            {steel
+              ? 'Desarrollamos sistemas a medida para seguir cada pedido de armaduras de acero, desde el plano aprobado hasta el despacho.'
+              : 'Diseñamos y desarrollamos sistemas que se adaptan a los procesos de tu empresa, desde la oficina hasta la planta.'}
+          </p>
+          <div className="actions">
+            <a href="#contacto" className="btn">
+              {steel ? 'Hablemos de tu planta' : 'Hablemos de tu proyecto'} <ArrowUpRight />
+            </a>
+            <a href="#proyectos" className="text-link">
+              {steel ? 'Ver caso' : 'Ver proyectos'} <ArrowDown />
+            </a>
+          </div>
         </div>
-
-        {/* Primary H1 */}
-        <h1 className="h1-hero hero-title">
-          Tecnología que se adapta<br />
-          a tu operación.
-        </h1>
-
-        {/* V2 Strategic Subheading */}
-        <p className="hero-desc">
-          Integramos sistemas, automatizamos procesos y desarrollamos herramientas internas para empresas que necesitan hacer más con la tecnología que ya utilizan.
-        </p>
-
-        {/* Discreta línea de alcance técnico */}
-        <div className="hero-ecosystem-tags" aria-label="Alcance tecnológico principal">
-          <span>ERP</span>
-          <span className="hero-tag-separator">·</span>
-          <span>Marketplaces</span>
-          <span className="hero-tag-separator">·</span>
-          <span>APIs</span>
-          <span className="hero-tag-separator">·</span>
-          <span>Software interno</span>
-        </div>
-
-        {/* Hero Actions */}
-        <div className="hero-actions">
-          <a href="#contacto" className="btn btn-primary-light">
-            <span>Cuéntanos sobre tu proceso</span>
-            <ArrowRight size={16} />
-          </a>
-          <a href="#metodologia" className="btn btn-secondary-light">
-            <span>Cómo trabajamos</span>
-            <ArrowDown size={15} />
-          </a>
+        <div className="drawing">
+          <EcosystemDiagram />
         </div>
       </div>
     </section>
   );
-};
+}

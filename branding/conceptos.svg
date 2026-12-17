@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 470">
+  <rect width="1080" height="470" fill="#f6f9f8"/>
+  <g stroke="#d1ddda"><path d="M360 60v350m360-350v350"/></g>
+  <g fill="#007969">
+    <path transform="translate(92 102) scale(4)" d="M1 12 13 5v27L1 39zm15-5 6-4 6 4v25l-6 4-6-4zm15-2 12 7v27l-12-7z"/>
+    <path d="m540 100 91 50-91 50-91-50zM449 169l81 45v48l-81-45zm101 45 81-45v48l-81 45z" fill-rule="evenodd"/>
+    <path d="m490 150 50-27 50 27-50 27z" fill="#f6f9f8"/>
+    <path d="M818 257V112h36l46 64 46-64h36v145h-37v-84l-45 62-45-62v84z"/>
+  </g>
+  <g fill="#102328" font-family="sans-serif" font-size="26" text-anchor="middle" font-weight="bold">
+    <text x="180" y="346">Modular</text><text x="540" y="346">Ingeniería</text><text x="900" y="346">Monograma</text>
+  </g>
+</svg>
