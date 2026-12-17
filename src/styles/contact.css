@@ -25,6 +25,10 @@
 }
 .direct span {
   width: 100%;
+  overflow-wrap: anywhere;
+}
+.direct bdi {
+  user-select: all;
 }
 .direct span,
 .feedback {

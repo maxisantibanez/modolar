@@ -14,13 +14,15 @@ export function ContactDirect() {
   }
   return (
     <div className="direct">
-      <a href={`mailto:${contactEmail}`}>{contactEmail}</a>
-      <button type="button" aria-label="Copiar correo" title="Copiar correo" onClick={copy}>
+      <a href={`mailto:${contactEmail}`}>Escribir por correo</a>
+      <button type="button" aria-label="Copiar dirección de correo" title="Copiar dirección de correo" onClick={copy}>
         {status === 'copied' ? <Check size={18} /> : <Copy size={18} />}
       </button>
       <span role="status">
         {status === 'copied' && 'Correo copiado'}
-        {status === 'failed' && 'No se pudo copiar. Selecciona la dirección para copiarla manualmente.'}
+        {status === 'failed' && (
+          <>Copia la dirección manualmente: <bdi>{contactEmail}</bdi></>
+        )}
       </span>
     </div>
   );

@@ -11,8 +11,8 @@ export function CaseStudies({ steel }: { steel: boolean }) {
         <h2>{steel ? 'Experiencia en una planta de armaduras' : 'Proyectos seleccionados'}</h2>
         <p className="lead">
           {steel
-            ? 'Un proyecto por encargo que el fundador de Modolar realizó como desarrollador independiente.'
-            : 'Trabajos que el fundador de Modolar realizó para clientes como desarrollador independiente.'}
+            ? 'Este sistema de producción se desarrolló por encargo antes de la creación de Modolar.'
+            : 'Modolar nació de estos proyectos independientes para empresas de manufactura y distribución.'}
         </p>
       </div>
       {!steel && (

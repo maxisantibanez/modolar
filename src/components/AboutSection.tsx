@@ -1,17 +1,16 @@
 export function AboutSection() {
   return (
     <section className="wrap about section" id="sobre-modolar">
-      <h2>Quién está detrás de Modolar</h2>
+      <h2>Sobre Modolar</h2>
       <div>
         <p>
-          Soy Maximiliano Santibáñez, fundador de Modolar, un estudio independiente de software en
-          Santiago de Chile.
+          Modolar es un estudio independiente de desarrollo de software en Santiago de Chile.
         </p>
         <p>
-          Creé Modolar después de trabajar directamente con empresas de manufactura y distribución.
-          Cuando me cuentes cómo opera tu equipo, estarás hablando con quien diseña y desarrolla tu
-          sistema.
+          Trabajamos directamente con quienes planifican la producción, controlan el inventario y
+          coordinan los despachos. Diseñamos cada sistema junto a las personas que lo van a usar.
         </p>
+        <p><small>Fundador: Maximiliano Santibáñez</small></p>
       </div>
     </section>
   );

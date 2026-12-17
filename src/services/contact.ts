@@ -1,4 +1,4 @@
-export const contactEmail = import.meta.env.VITE_CONTACT_EMAIL || 'maximiliano.santibanezh@gmail.com';
+export const contactEmail = import.meta.env.VITE_CONTACT_EMAIL || 'maxisantibanez29@gmail.com';
 export const contactEndpoint = import.meta.env.VITE_CONTACT_API_URL;
 
 export interface Inquiry {

@@ -6,7 +6,7 @@ export const steelProject: Project = {
   problem:
     'Una planta de corte y doblado necesitaba un sistema propio que respetara su forma de trabajar y mantuviera la facturación en el ERP.',
   solution:
-    'Maximiliano desarrolló el sistema completo de forma individual. Cada orden vincula los planos aprobados con las piezas, las etiquetas y la lista de carga. El sistema distingue los kilos que se fabrican de los que se cobran.',
+    'Cada orden de producción vincula los planos aprobados con las piezas, las etiquetas y la lista de carga. El sistema distingue los kilos que se fabrican de los que se cobran.',
   screen: 'Secuencias de producción',
   quantity: 'Fabricación',
   samples: [

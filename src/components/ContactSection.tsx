@@ -8,8 +8,8 @@ export function ContactSection({ steel }: { steel: boolean }) {
         <div>
           <h2>{steel ? 'Hablemos de tu planta' : 'Hablemos de tu proyecto'}</h2>
           <p>
-            Cuéntame qué necesitas resolver. En una primera conversación revisaremos el proceso y veremos
-            por dónde conviene empezar.
+            Cuéntanos cómo trabaja tu equipo y qué necesitas mejorar. En la primera conversación
+            definiremos juntos por dónde empezar.
           </p>
           <ContactDirect />
         </div>

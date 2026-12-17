@@ -77,7 +77,7 @@ export function ContactForm({ steel }: { steel: boolean }) {
         </button>
       </fieldset>
       <div className="feedback" role="status">
-        {status === 'sent' && 'Recibimos tu consulta. Maximiliano te responderá por correo.'}
+        {status === 'sent' && 'Recibimos tu consulta. Te responderemos por correo.'}
         {status === 'error' && (
           <>
             No pudimos confirmar el envío. Puedes reintentar o{' '}
@@ -86,7 +86,7 @@ export function ContactForm({ steel }: { steel: boolean }) {
         )}
         {!contactEndpoint &&
           (status === 'draft'
-            ? 'El envío se completa en tu aplicación de correo. Si no se abrió, usa la dirección de contacto.'
+            ? 'Envía el mensaje desde tu aplicación de correo. Si no se abrió, copia la dirección de contacto.'
             : 'Se abrirá tu aplicación de correo para que revises y envíes el mensaje.')}
       </div>
     </form>
